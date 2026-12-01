@@ -49,10 +49,16 @@ points = coord_points
 
 
 intensity_in_layer = []
-tree_family_1 = tcl.FamilyOfTree(gen.Pangenome(intensity_in_layer, 'nearest', 'diminishing', 3))
-tree_family_1.generateTree(tcl.TreeNode(*(0,0,-_R_SPHERE)), gen.Genom(intensity_in_layer, 'nearest', 'diminishing', 3), 'Nearest_Dim')
-tree_family_1.generateTree(tcl.TreeNode(*(0,0,-_R_SPHERE)), gen.Genom(intensity_in_layer, 'nearest', 'random', 3), 'Nearest_Ran')
-tree_family_1.generateTree(tcl.TreeNode(*(0,0,-_R_SPHERE)), gen.Genom(intensity_in_layer, 'farthest', 'random', 3), 'farthest_Ran')
+genom_list= [
+gen.Genom(intensity_in_layer, 'nearest', 'diminishing', [np.random.randint(-2, 2),np.random.randint(-10, 10),np.random.randint(-10, 10)]),
+gen.Genom(intensity_in_layer, 'nearest', 'random', [np.random.randint(-2, 2),np.random.randint(-10, 10),np.random.randint(-10, 10)]),
+gen.Genom(intensity_in_layer, 'farthest', 'diminishing', [np.random.randint(-2, 2),np.random.randint(-10, 10),np.random.randint(-10, 10)])
+]
+
+tree_family_1 = tcl.FamilyOfTree(gen.Pangenome(intensity_in_layer, 'nearest', 'diminishing', [0.7,0,-0.7]))
+tree_family_1.generateTree(tcl.TreeNode(*(0,0,-_R_SPHERE)), genom_list[0], 'Nearest_Dim')
+tree_family_1.generateTree(tcl.TreeNode(*(0,0,-_R_SPHERE)), genom_list[1], 'Nearest_Ran')
+tree_family_1.generateTree(tcl.TreeNode(*(0,0,-_R_SPHERE)), genom_list[2], 'farthest_Ran')
 tree1 = tree_family_1.tree_list[0]
 pair_point = [branch.get_pairPoint() for branch in tree1.byPassInDeepBranch()]
 
